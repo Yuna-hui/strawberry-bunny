@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8fb"><title>Маленькое письмо для мамы ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap');
+:root{--pink:#f5bfd5;--blue:#c9e6fa;--yellow:#ffedab;--green:#b9d6ad;--ink:#80677c}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;color:var(--ink);font-family:'Nunito',sans-serif;background:radial-gradient(ellipse at 10% 12%,#ffe8f2,transparent 35%),radial-gradient(ellipse at 90% 20%,#e7f5ff,transparent 32%),radial-gradient(ellipse at 75% 95%,#edf5e9,transparent 35%),#fff9fc}
+button{font:inherit}.page{min-height:100svh;display:grid;place-items:center;padding:22px 14px 30px}
+.card{width:min(100%,520px);padding:29px 22px 24px;text-align:center;position:relative;overflow:hidden;border:1px solid #fff;border-radius:32px;background:#ffffffc9;box-shadow:0 18px 55px #b783a326;backdrop-filter:blur(12px)}
+.card:before{content:"";position:absolute;inset:9px;border:1px solid #f1d8e5;border-radius:24px;pointer-events:none}
+.kicker{font:600 10px Comfortaa,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c18da9}
+h1{font:700 clamp(25px,7vw,35px) Comfortaa,sans-serif;color:#bd7d9e;margin:10px 0 8px}.subtitle{font-size:14px;color:#a78ba0;margin:0}
+.bunny-stage{height:300px;max-width:380px;margin:8px auto 0;position:relative;display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.halo{position:absolute;width:245px;height:245px;border-radius:50%;background:linear-gradient(145deg,#fff0f6,#eff8ff 65%,#eff6eb);box-shadow:inset 0 0 0 1px #fff,0 8px 32px #d8b8ce33}
+.bunny{position:relative;z-index:1;width:min(100%,310px);height:290px;object-fit:contain;cursor:grab;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--r,0deg));transition:transform .18s ease-out;filter:drop-shadow(0 8px 7px #b99aaa22);-webkit-user-drag:none;pointer-events:none}
+.dheart{position:absolute;z-index:2;width:34px;height:34px;object-fit:contain;pointer-events:none;opacity:.88;filter:drop-shadow(0 3px 4px #b783a322);animation:heartFloat 3.2s ease-in-out infinite}
+.h1{left:7%;top:24%;width:30px;transform:rotate(-18deg)}.h2{right:7%;top:15%;width:43px;animation-delay:.7s;transform:rotate(15deg)}.h3{right:12%;bottom:15%;width:26px;animation-delay:1.2s;transform:rotate(10deg)}.h4{left:12%;bottom:17%;width:39px;animation-delay:1.6s;transform:rotate(-9deg)}.h5{left:46%;top:5%;width:23px;animation-delay:2s;transform:rotate(7deg)}
+@keyframes heartFloat{0%,100%{translate:0 2px;scale:.96}50%{translate:0 -6px;scale:1.04}}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(-8deg)}50%{opacity:1;transform:scale(1.15) rotate(9deg)}}
+.instruction{font:600 13px Comfortaa,sans-serif;color:#a18499;margin:0 0 16px}
+.envelope-wrap{display:flex;justify-content:center;margin:0 auto 12px}.envelope{width:166px;height:105px;position:relative;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 8px 8px #b783a326)}
+.env-back{position:absolute;inset:0;background:#f4c8dc;border-radius:8px}.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#ffeaf3,#f7cddd);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}
+.env-flap{position:absolute;inset:0;background:#f8d9e7;clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top;transition:transform .8s cubic-bezier(.2,.8,.2,1);z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:54%;transform:translate(-50%,-50%);width:31px;height:31px;border-radius:50%;background:#fff7fb;border:1px solid #e8b6ce;display:grid;place-items:center;color:#d78cad;font-size:17px}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}.envelope.open .seal{opacity:0}
+.button{border:0;border-radius:999px;background:linear-gradient(110deg,#f3b4cf,#c9dfbd);color:white;padding:13px 22px;font:700 13px Comfortaa,sans-serif;box-shadow:0 7px 18px #d39ebf40;cursor:pointer}
+.hint{font-size:11px;color:#b295a8;margin:8px 0 0}
+.letter{max-height:0;opacity:0;overflow:hidden;transform:translateY(8px);transition:max-height .9s ease,opacity .55s ease,transform .55s ease}
+.letter.show{max-height:460px;opacity:1;transform:translateY(0);margin-top:16px}
+.letter-inner{background:linear-gradient(145deg,#fffafd,#fff4f8);border:1px solid #f1d4e2;border-radius:22px;padding:20px 18px 18px;text-align:left;box-shadow:inset 0 0 0 5px #ffffffbf}
+.letter-kicker{text-align:center;font:600 10px Comfortaa,sans-serif;letter-spacing:.16em;color:#c18da9;text-transform:uppercase}
+.letter h2{text-align:center;font:700 22px Comfortaa,sans-serif;color:#b96f94;margin:9px 0 14px}.letter p{font-size:15px;line-height:1.75;margin:0 0 10px;color:#80667a}
+.sign{text-align:right;font:600 13px Comfortaa,sans-serif;color:#bb7b9b;margin-top:14px}.close-letter{background:linear-gradient(110deg,#c8ddb9,#f0c4d6);color:#80677c;padding:11px 20px}
+.footer{font-size:10px;letter-spacing:.12em;color:#c2a3b6;margin-top:20px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.petal{position:absolute;top:-20px;width:9px;height:13px;border-radius:80% 10% 80% 10%;background:var(--c);animation:fall var(--d) linear forwards;left:var(--x);transform:rotate(var(--r))}
+@keyframes fall{to{transform:translateY(110vh) rotate(680deg);opacity:.2}}
+.heart{position:absolute;z-index:4;pointer-events:none;color:#ef9cbd;font-size:20px;animation:pop 850ms ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-20%) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-90px) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<main class="page"><section class="card">
+<div class="kicker">маленький сюрприз для тебя</div><h1>С Днём мамы! ♡</h1>
+<p class="subtitle">Тут кое-кто очень хотел тебя поздравить...</p>
+<div class="bunny-stage" id="stage" aria-label="Зайчик с клубничкой. Его можно погладить пальцем.">
+<div class="halo"></div><img class="dheart h1" src="assets/heart.png" alt=""><img class="dheart h5" src="assets/heart.png" alt="Нарисованное сердечко"><img class="dheart h2" src="assets/heart.png" alt=""><img class="dheart h3" src="assets/heart.png" alt=""><img class="dheart h4" src="assets/heart.png" alt="">
+<img class="bunny" id="bunny" alt="Белый зайчик обнимает клубничку" src="assets/bunny-open.png">
+</div>
+<p class="instruction" id="instruction">Погладь зайчика пальчиком ♡</p>
+<div class="envelope-wrap"><button class="envelope" id="envelope" aria-label="Открыть письмо"><span class="env-back"></span><span class="env-front"></span><span class="env-flap"></span><span class="seal">♡</span></button></div>
+<button class="button" id="openBtn">Открыть письмо</button><p class="hint" id="hint">Нажми на конверт или на кнопку</p>
+<div class="letter" id="letter" aria-live="polite"><div class="letter-inner"><div class="letter-kicker">тёплые слова для тебя</div><h2>Мам, с праздником! 🌷</h2>
+<p>Желаю тебе крепкого здоровья, спокойных дней и побольше приятных моментов. Пусть рядом будут люди, с которыми хорошо, а в жизни чаще случаются поводы улыбнуться.</p>
+<p>Пусть у тебя всё складывается благополучно, находится время на себя и на то, что приносит радость.</p><div class="sign">С Днём матери! ♡</div><div style="text-align:center;margin-top:16px"><button class="button close-letter" id="closeLetter">Закрыть письмо ♡</button></div></div>
+<p class="instruction" style="margin:13px 0 0">Зайчик передаёт тебе клубничное объятие ♡</p></div>
+<div class="footer">сделано с теплом · ♡</div></section></main><div class="confetti" id="confetti"></div>
+<script>
+const bunny=document.getElementById('bunny'),stage=document.getElementById('stage');
+const openSrc='assets/bunny-open.png',closedSrc='assets/bunny-closed.png';
+let down=false,lastPet=0,closeTimer;
+function point(e){const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ // Main response: the bunny leans left/right toward the finger, like a little plush toy.
+ const side=Math.max(-1,Math.min(1,(x-.5)*2));
+ bunny.style.setProperty('--r',(side*14)+'deg');
+ bunny.style.setProperty('--ry',(side*2.5)+'deg');
+ bunny.style.setProperty('--rx',((.5-y)*2)+'deg')}
+function reset(){bunny.style.setProperty('--ry','0deg');bunny.style.setProperty('--rx','0deg');bunny.style.setProperty('--r','0deg')}
+function heart(e){const now=Date.now();if(now-lastPet<160)return;lastPet=now;const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];const r=stage.getBoundingClientRect();h.style.left=(e.clientX-r.left)+'px';h.style.top=(e.clientY-r.top)+'px';h.style.setProperty('--dx',(Math.random()*50-25)+'px');stage.appendChild(h);setTimeout(()=>h.remove(),900)}
+stage.addEventListener('pointerdown',e=>{down=true;stage.setPointerCapture(e.pointerId);bunny.src=closedSrc;point(e);heart(e);document.getElementById('instruction').textContent='М-м-м... как приятно ♡'});
+stage.addEventListener('pointermove',e=>{if(down){point(e);heart(e)}});
+function stop(){if(!down)return;down=false;clearTimeout(closeTimer);closeTimer=setTimeout(()=>{bunny.src=openSrc},220);reset();document.getElementById('instruction').textContent='Зайчик говорит спасибо за поглаживания ♡'}
+stage.addEventListener('pointerup',stop);stage.addEventListener('pointercancel',stop);stage.addEventListener('lostpointercapture',stop);
+const envelope=document.getElementById('envelope'),button=document.getElementById('openBtn'),letter=document.getElementById('letter');let opened=false;
+function petals(){const box=document.getElementById('confetti'),colors=['#f5b5d0','#c9e6fa','#ffedab','#ddd0f4','#fff'];for(let i=0;i<32;i++){const p=document.createElement('i');p.className='petal';p.style.setProperty('--x',Math.random()*100+'%');p.style.setProperty('--c',colors[i%colors.length]);p.style.setProperty('--d',(3.4+Math.random()*2.5)+'s');p.style.setProperty('--r',Math.random()*180+'deg');p.style.animationDelay=Math.random()*.7+'s';box.appendChild(p);setTimeout(()=>p.remove(),7000)}}
+function openLetter(){if(opened)return;opened=true;envelope.classList.add('open');letter.classList.add('show');button.hidden=true;document.getElementById('hint').hidden=true;petals();setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'nearest'}),350)}
+function closeLetter(){
+ if(!opened)return;
+ opened=false;
+ letter.classList.remove('show');
+ envelope.classList.remove('open');
+ button.hidden=false;
+ document.getElementById('hint').hidden=false;
+ document.getElementById('hint').textContent='Письмо можно открыть ещё раз ♡';
+ document.getElementById('instruction').textContent='Зайчик снова ждёт тебя ♡';
+}
+envelope.addEventListener('click',openLetter);button.addEventListener('click',openLetter);
+document.getElementById('closeLetter').addEventListener('click',closeLetter);
+</script></body></html>
